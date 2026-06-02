@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.pyc
+*.png
+*.csv
+*.pkl
+!mvp_model_simple.pkl
+_test_*
+_check*
+_gen*
+_tmp*
+_q*
+debug_*
+fix_*
+scrape*
+test_*
+_build*
+_presets*
