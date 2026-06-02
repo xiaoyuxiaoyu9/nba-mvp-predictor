@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """NBA MVP Prediction - Simplified Input Version"""
 import streamlit as st, pickle, numpy as np, pandas as pd
 import matplotlib.pyplot as plt, matplotlib
@@ -8,6 +8,7 @@ import os as _os
 # Cross-platform Chinese font
 _font_paths = [r'C:\Windows\Fonts\msyh.ttc', 'msyh.ttc']
 _font_ok = False
+_font_path = None
 for _fp in _font_paths:
     if _os.path.exists(_fp):
         try:
@@ -15,6 +16,7 @@ for _fp in _font_paths:
             plt.rcParams['font.family'] = fm.FontProperties(fname=_fp).get_name()
             plt.rcParams['axes.unicode_minus'] = False
             _font_ok = True
+            _font_path = os.path.abspath(_fp)
             break
         except: pass
 if not _font_ok:
@@ -135,8 +137,8 @@ def plot_radar(feats, tier_cn):
     ax.plot(angles,vals,color="#FF4B4B",lw=2.5)
     ax.scatter(angles[:-1],vals[:-1],color="#FF4B4B",s=40,zorder=5)
     ax.set_xticks(angles[:-1])
-    fp = fm.FontProperties(fname='msyh.ttc', size=10)
-    fp_title = fm.FontProperties(fname='msyh.ttc', size=13)
+    fp = fm.FontProperties(fname=_font_path, size=10) if _font_path else None
+    fp_title = fm.FontProperties(fname=_font_path, size=13) if _font_path else None
     ax.set_xticklabels(radar_l, color="white", fontsize=10, fontweight="bold", fontproperties=fp) if fp else None
     ax.set_ylim(0,1)
     ax.set_yticks([0.25,0.5,0.75])
@@ -513,3 +515,4 @@ else:
 
 st.divider()
 st.caption("NBA MVP Prediction System | Built with Streamlit + scikit-learn | Data: Basketball-Reference.com")
+
